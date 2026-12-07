@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.0]
+- Pruebas automáticas con pytest.
+- Integración continua con GitHub Actions.
+
 ## [0.4.0]
 - Endpoint /version y versión visible en el pie de la página.
 
