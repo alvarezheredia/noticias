@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.6.0]
+- Despliegue automático con GitHub Actions y runner self-hosted.
+
 ## [0.5.0]
 - Pruebas automáticas con pytest.
 - Integración continua con GitHub Actions.
