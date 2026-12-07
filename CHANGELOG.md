@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.4.0]
+- Endpoint /version y versión visible en el pie de la página.
+
 ## [0.3.0]
 - Nginx como proxy inverso con Docker Compose.
 
