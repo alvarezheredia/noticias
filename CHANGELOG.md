@@ -1,0 +1,10 @@
+# Changelog
+
+## [0.3.0]
+- Nginx como proxy inverso con Docker Compose.
+
+## [0.2.0]
+- Empaquetado con Docker y gunicorn.
+
+## [0.1.0]
+- App Flask con scraper de titulares de Hacker News.

@@ -1,7 +1,7 @@
 services:
   app:
     build: .
-    image: noticias:0.2.0
+    image: noticias:0.3.0
     restart: unless-stopped
     expose:
       - "5000"
