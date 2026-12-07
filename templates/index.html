@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recolector de noticias</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    ul { list-style: none; padding: 0; }
+    li { padding: .6rem 0; border-bottom: 1px solid #ddd; }
+    a { color: #0b57d0; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Recolector de noticias</h1>
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% else %}
+    <ul>
+      {% for a in articles %}
+      <li><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</body>
+</html>
