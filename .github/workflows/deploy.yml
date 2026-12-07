@@ -1,0 +1,40 @@
+name: Deploy
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: python -m pytest -v
+
+  deploy:
+    runs-on: [self-hosted, linux]
+    needs: test
+    steps:
+      - name: Actualizar el código a la versión del tag
+        run: |
+          cd ~/noticias
+          git fetch --tags --force
+          git checkout "$GITHUB_REF_NAME"
+      - name: Reconstruir y reiniciar
+        run: |
+          cd ~/noticias
+          docker compose up -d --build
+      - name: Verificar la versión desplegada
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          curl -fsS --retry 10 --retry-delay 2 --retry-connrefused http://localhost:8080/health
+          curl -fsS http://localhost:8080/version | grep -q "\"$VERSION\""
+          echo "Desplegada la versión $VERSION"
